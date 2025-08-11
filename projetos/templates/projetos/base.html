@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Meu Projeto Django{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+    <div class="page-container">
+        <header>
+            <nav class="top-nav">
+                <a href="{% url 'login' %}" class="btn">Login</a>
+                <a href="{% url 'cadastro' %}" class="btn">Cadastro</a>
+            </nav>
+            <h1 class="titulo-principal">Projetos</h1>
+        </header>
+
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <footer>
+            <div class="rodape">
+                &copy; {{ ano_atual }} - Todos os direitos reservados.
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

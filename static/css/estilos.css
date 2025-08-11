@@ -1,0 +1,307 @@
+/* ===========================
+   RESET E ESTILIZAÇÕES BASE
+   =========================== */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    padding-top: 80px; /* espaço para header fixo */
+    background-color: #f0f4f8; /* azul muito claro */
+    color: #1a237e; /* azul escuro */
+    min-height: 100vh;
+}
+
+/* ===========================
+   CONTAINER PRINCIPAL FLEX
+   =========================== */
+.page-container {
+    min-height: 100vh; /* altura total da viewport */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===========================
+   CABEÇALHO FIXO
+   =========================== */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 10px 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* Título principal */
+.titulo-principal {
+    color: #0d47a1; /* azul forte */
+    font-weight: 700;
+    margin: 0;
+    font-size: 28px;
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* Navegação no topo */
+.top-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    padding: 10px 20px;
+    background-color: transparent;
+    display: flex;
+    gap: 10px;
+    z-index: 1001;
+}
+
+.top-nav .btn {
+    background-color: #64b5f6; /* azul claro */
+    color: #0d47a1; /* azul forte */
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+    text-decoration: none;
+    border: 1px solid #42a5f5;
+    transition: background-color 0.3s ease;
+}
+
+.top-nav .btn:hover {
+    background-color: #42a5f5; /* azul médio */
+    color: #e3f2fd; /* azul muito claro */
+}
+
+/* ===========================
+   CONTEÚDO PRINCIPAL
+   =========================== */
+main {
+    flex: 1; /* faz o main crescer para ocupar o espaço disponível */
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Container para projetos */
+.container-projetos {
+    padding: 15px;
+    border: 2px solid #0d47a1; /* azul forte */
+    border-radius: 6px;
+    background-color: #e3f2fd; /* azul muito claro */
+    text-align: center;
+    font-size: 18px;
+    color: #0d47a1;
+}
+
+/* ===========================
+   RODAPÉ NATURAL AO FINAL
+   =========================== */
+footer {
+    background-color: #0d47a1; /* azul forte */
+    color: #e3f2fd; /* azul muito claro */
+    text-align: center;
+    padding: 10px 0;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 -2px 4px rgba(0,0,0,0.1);
+}
+
+/* ===========================
+   FORMULÁRIOS LOGIN E CADASTRO
+   =========================== */
+.form-container {
+    max-width: 400px;
+    margin: 80px auto 40px auto;
+    padding: 30px;
+    background-color: #1565c0; /* azul escuro */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    color: #e3f2fd; /* azul muito claro */
+    font-family: Arial, sans-serif;
+}
+
+.form-container label {
+    font-weight: bold;
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    background-color: #90caf9; /* azul claro */
+    color: #0d47a1; /* azul forte */
+}
+
+.form-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #64b5f6; /* azul claro */
+    color: #0d47a1; /* azul forte */
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-container button:hover {
+    background-color: #42a5f5; /* azul médio */
+}
+
+/* Mensagens de erro */
+.errorlist {
+    color: #ff8a80; /* vermelho suave para erros */
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 10px;
+}
+
+/* Links dentro do formulário */
+.form-container p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.form-container a {
+    color: #90caf9; /* azul claro */
+    text-decoration: underline;
+}
+
+.form-container a:hover {
+    color: #e3f2fd; /* azul muito claro */
+}
+
+
+@keyframes subirDeBaixo {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animacao-amongus {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px; /* ajuste conforme sua imagem */
+  animation: subirDeBaixo 1.2s ease forwards;
+  pointer-events: none;
+  z-index: 1500;
+  display: block;
+}
+/* Estilos gerais do projeto */
+/* Exemplo de estilo base que você já tem */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding-top: 80px;
+    background-color: #e3f2fd;
+    color: #0d47a1;
+}
+
+/* Container do formulário */
+.form-container {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    color: #0d47a1;
+}
+
+/* Estilo dos inputs e botões */
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #0d47a1;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #0d47a1;
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-container button:hover {
+    background-color: #08306b;
+}
+
+/* Estilo para links dentro do formulário */
+.form-container p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.form-container a {
+    color: #0d47a1;
+    text-decoration: underline;
+}
+
+.form-container a:hover {
+    color: #08306b;
+}
+
+/* Estilo para texto digitado (máquina de escrever) */
+#animacao-texto {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 18px;
+    color: #0d47a1;
+    background-color: #e3f2fd;
+    padding: 8px 16px;
+    border-radius: 8px;
+    box-shadow: 0 0 8px rgba(13, 71, 161, 0.7);
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 4px solid #0d47a1;
+    width: 0;
+    animation: caret 1s steps(1) infinite;
+    z-index: 1500;
+}
+
+/* Animação cursor piscante */
+@keyframes caret {
+    50% {
+        border-color: transparent;
+    }
+}

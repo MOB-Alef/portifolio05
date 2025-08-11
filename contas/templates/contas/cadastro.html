@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+    <div id="animacao-texto"></div>
+
+    <div class="form-container">
+        <h2>Cadastro</h2>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <div>
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+            <div>
+                {{ form.email.label_tag }}
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+            <div>
+                {{ form.password.label_tag }}
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+            <div>
+                {{ form.password2.label_tag }}
+                {{ form.password2 }}
+                {{ form.password2.errors }}
+            </div>
+            <button type="submit">Cadastrar</button>
+        </form>
+        <p>Já tem conta? 
+            <a href="{% url 'login' %}" onclick="animarEIr(event)">Faça login</a>
+        </p>
+    </div>
+
+<script>
+    const textoCompleto = "Digitando nas suas teclas eletromagnéticas...";
+
+    const animacaoTexto = document.getElementById('animacao-texto');
+
+    function digitarTexto(texto, callback) {
+        let i = 0;
+        animacaoTexto.style.width = 'auto';
+        animacaoTexto.textContent = '';
+        animacaoTexto.style.display = 'inline-block';
+
+        const intervalo = setInterval(() => {
+            animacaoTexto.textContent += texto.charAt(i);
+            i++;
+            if (i === texto.length) {
+                clearInterval(intervalo);
+                if (callback) callback();
+            }
+        }, 60);
+    }
+
+    function apagarTexto(callback) {
+        let texto = animacaoTexto.textContent;
+        let i = texto.length;
+
+        const intervalo = setInterval(() => {
+            texto = texto.slice(0, i - 1);
+            animacaoTexto.textContent = texto;
+            i--;
+            if (i <= 0) {
+                clearInterval(intervalo);
+                animacaoTexto.style.display = 'none';
+                if (callback) callback();
+            }
+        }, 30);
+    }
+
+    function animarEIr(event) {
+        event.preventDefault();
+        digitarTexto(textoCompleto, () => {
+            setTimeout(() => {
+                apagarTexto(() => {
+                    window.location.href = event.target.href;
+                });
+            }, 800);
+        });
+    }
+
+    window.addEventListener('load', () => {
+        animacaoTexto.style.display = 'inline-block';
+        digitarTexto(textoCompleto, () => {
+            setTimeout(() => {
+                apagarTexto();
+            }, 1500);
+        });
+    });
+</script>
+</body>
+</html>
