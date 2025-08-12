@@ -40,63 +40,6 @@
             <a href="{% url 'login' %}" onclick="animarEIr(event)">Faça login</a>
         </p>
     </div>
-
-<script>
-    const textoCompleto = "Digitando nas suas teclas eletromagnéticas...";
-
-    const animacaoTexto = document.getElementById('animacao-texto');
-
-    function digitarTexto(texto, callback) {
-        let i = 0;
-        animacaoTexto.style.width = 'auto';
-        animacaoTexto.textContent = '';
-        animacaoTexto.style.display = 'inline-block';
-
-        const intervalo = setInterval(() => {
-            animacaoTexto.textContent += texto.charAt(i);
-            i++;
-            if (i === texto.length) {
-                clearInterval(intervalo);
-                if (callback) callback();
-            }
-        }, 60);
-    }
-
-    function apagarTexto(callback) {
-        let texto = animacaoTexto.textContent;
-        let i = texto.length;
-
-        const intervalo = setInterval(() => {
-            texto = texto.slice(0, i - 1);
-            animacaoTexto.textContent = texto;
-            i--;
-            if (i <= 0) {
-                clearInterval(intervalo);
-                animacaoTexto.style.display = 'none';
-                if (callback) callback();
-            }
-        }, 30);
-    }
-
-    function animarEIr(event) {
-        event.preventDefault();
-        digitarTexto(textoCompleto, () => {
-            setTimeout(() => {
-                apagarTexto(() => {
-                    window.location.href = event.target.href;
-                });
-            }, 800);
-        });
-    }
-
-    window.addEventListener('load', () => {
-        animacaoTexto.style.display = 'inline-block';
-        digitarTexto(textoCompleto, () => {
-            setTimeout(() => {
-                apagarTexto();
-            }, 1500);
-        });
-    });
 </script>
 </body>
 </html>

@@ -1,31 +1,47 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8" />
-    <title>{% block title %}Meu Projeto Django{% endblock %}</title>
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos - Portfólio</title>
+    <link rel="stylesheet" href="static/css/estilos.css">
 </head>
 <body>
-    <div class="page-container">
-        <header>
-            <nav class="top-nav">
-                <a href="{% url 'login' %}" class="btn">Login</a>
-                <a href="{% url 'cadastro' %}" class="btn">Cadastro</a>
-            </nav>
-            <h1 class="titulo-principal">Projetos</h1>
-        </header>
+    <header>
+        <h1>Projetos</h1>
+        <nav>
+            <a href="login.html" class="btn">Login</a>
+            <a href="cadastro.html" class="btn">Cadastro</a>
+        </nav>
+    </header>
 
-        <main>
-            {% block content %}
-            {% endblock %}
-        </main>
-
-        <footer>
-            <div class="rodape">
-                &copy; {{ ano_atual }} - Todos os direitos reservados.
+    <main>
+        <section class="lista-projetos">
+            <div class="card">
+                <img src="static/img/projeto1.png" alt="Projeto 1">
+                <h3>Projeto 1</h3>
+                <p>Descrição breve do projeto 1.</p>
             </div>
-        </footer>
-    </div>
+            <div class="card">
+                <img src="static/img/projeto2.png" alt="Projeto 2">
+                <h3>Projeto 2</h3>
+                <p>Descrição breve do projeto 2.</p>
+            </div>
+            <div class="card">
+                <img src="static/img/projeto3.png" alt="Projeto 3">
+                <h3>Projeto 3</h3>
+                <p>Descrição breve do projeto 3.</p>
+            </div>
+            <div class="card">
+                <img src="static/img/projeto4.png" alt="Projeto 4">
+                <h3>Projeto 4</h3>
+                <p>Descrição breve do projeto 4.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 - Todos os direitos reservados.</p>
+    </footer>
 </body>
 </html>
