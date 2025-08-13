@@ -1,7 +1,11 @@
 {% extends 'projetos/base.html' %}
 
-{% block title %}Página Inicial - Portifolio05{% endblock %}
+{% block title %}Página Inicial{% endblock %}
 
 {% block content %}
-
+<div class="container mt-4 text-center">
+    <h2>Bem-vindo ao meu Portfólio</h2>
+    <p>Acesse os projetos clicando no botão abaixo:</p>
+    <a href="{% url 'lista_projetos' %}" class="btn btn-primary">Ver Projetos</a>
+</div>
 {% endblock %}

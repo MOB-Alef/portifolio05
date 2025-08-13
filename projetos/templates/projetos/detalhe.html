@@ -1,0 +1,37 @@
+{% extends 'projetos/base.html' %}
+
+{% block title %}{{ projeto.titulo }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>{{ projeto.titulo }}</h2>
+    <p>{{ projeto.descricao }}</p>
+    {% if projeto.link %}
+        <p><a href="{{ projeto.link }}" target="_blank" class="btn btn-primary">Visitar projeto</a></p>
+    {% endif %}
+
+    <hr>
+    <h4>Comentários</h4>
+    {% for comentario in comentarios %}
+    <div class="border rounded p-2 mb-2">
+        <strong>{{ comentario.autor.username }}</strong>
+        <small class="text-muted">{{ comentario.criado_em|date:"d/m/Y H:i" }}</small>
+        <p>{{ comentario.texto }}</p>
+    </div>
+    {% empty %}
+    <p>Seja o primeiro a comentar!</p>
+    {% endfor %}
+
+    {% if form %}
+    <hr>
+    <h5>Adicionar comentário</h5>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success" type="submit">Comentar</button>
+    </form>
+    {% else %}
+    <p class="text-muted">Você precisa <a href="{% url 'login' %}">fazer login</a> para comentar.</p>
+    {% endif %}
+</div>
+{% endblock %}

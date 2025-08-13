@@ -1,0 +1,30 @@
+{% extends 'projetos/base.html' %}
+
+{% block title %}Projetos{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Projetos</h2>
+    <div class="row">
+        {% for projeto in projetos %}
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ projeto.titulo }}</h5>
+                    <p class="card-text">{{ projeto.descricao|truncatewords:15 }}</p>
+                    {% if projeto.link %}
+                        <a href="{{ projeto.link }}" target="_blank" class="btn btn-primary btn-sm">Visitar</a>
+                    {% endif %}
+                    <a href="{% url 'detalhe' projeto.pk %}" class="btn btn-outline-secondary btn-sm">Ver mais</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>Nenhum projeto cadastrado ainda.</p>
+        {% endfor %}
+    </div>
+    {% if user.is_authenticated %}
+        <a href="{% url 'novo_projeto' %}" class="btn btn-success">Novo Projeto</a>
+    {% endif %}
+</div>
+{% endblock %}
